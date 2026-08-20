@@ -1,0 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./assets/fonts/GeistMono.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+.font-geist-mono {
+  font-family: "Geist Mono", Arial, sans-serif;
+}
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+:root {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+@import "tailwindcss";
+
+.hero-3d {
+  width: 100%;
+  height: 520px;
+  perspective: 2000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-3d-wrap {
+  width: 80rem;
+  height: 80rem;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  transform: translateY(10%) translateZ(-20rem) rotateX(-77deg);
+}
+
+.hero-3d-group {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  /* Initial offsets stored as custom properties for GSAP */
+  --offset-z: 1px;
+}
+
+/* Group initial rotations — GSAP will animate from these values */
+.hero-3d-group.first {
+  transform: rotateZ(-15deg) translateZ(var(--offset-z));
+}
+
+.hero-3d-group.second {
+  transform: rotateZ(-30deg) translateZ(var(--offset-z));
+}
+
+.hero-3d-group.third {
+  transform: rotateZ(0deg) translateZ(var(--offset-z));
+}
+
+/* Cards positioned as spokes from center */
+.hero-img3d {
+  position: absolute;
+  top: 0;
+  width: 8rem;
+  height: 50%; /* Extends from top to center of 80rem container */
+  transform-origin: 50% 100%; /* Pivot from bottom center (wheel center) */
+  transform-style: preserve-3d;
+}
+
+/* Default (index 0 / 8th card) — no extra rotateZ */
+.hero-img3d {
+  transform: rotateZ(0deg) translateZ(-1px);
+}
+
+.hero-img3d.is-first {
+  transform: rotateZ(-45deg) translateZ(-1px);
+}
+
+.hero-img3d.is-second {
+  transform: rotateZ(-90deg) translateZ(-1px);
+}
+
+.hero-img3d.is-third {
+  transform: rotateZ(-135deg) translateZ(-1px);
+}
+
+.hero-img3d.is-fourth {
+  transform: rotateZ(-180deg) translateZ(-1px);
+}
+
+.hero-img3d.is-fifth {
+  transform: rotateZ(-225deg) translateZ(-1px);
+}
+
+.hero-img3d.is-six {
+  transform: rotateZ(-270deg) translateZ(-1px);
+}
+
+.hero-img3d.is-seven {
+  transform: rotateZ(-315deg) translateZ(-1px);
+}
+
+/* Images face the viewer */
+.hero-image3d {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(90deg) rotateY(0deg) rotateZ(0deg);
+  backface-visibility: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
