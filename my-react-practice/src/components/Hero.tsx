@@ -10,11 +10,11 @@ import Navbar from "./Navbar";
 gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
-  const heroContentRef = useRef(null);
+  const heroContentRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      const elements = gsap.utils.toArray(".hero-scroll-text");
+      const elements = gsap.utils.toArray<HTMLElement>(".hero-scroll-text");
 
       elements.forEach((element) => {
         gsap.fromTo(

@@ -40,12 +40,17 @@ const groups = [
 ];
 
 const HeroCards = () => {
-  const rootRef = useRef(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
+  const root = rootRef.current;
+  if (!root) return;
+
   const ctx = gsap.context(() => {
-    const wrap = rootRef.current.querySelector(".hero-3d-wrap");
-    const wheelGroups = gsap.utils.toArray(".hero-3d-group");
+    const wrap = root.querySelector<HTMLElement>(".hero-3d-wrap");
+    const wheelGroups = gsap.utils.toArray<HTMLElement>(".hero-3d-group");
+
+    if (!wrap) return;
 
     // Entrance
     gsap.fromTo(

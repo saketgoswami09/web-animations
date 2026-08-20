@@ -5,11 +5,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const About = () => {
-  const sectionRef = useRef(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      const revealElements = gsap.utils.toArray(".about-reveal");
+      const revealElements = gsap.utils.toArray<HTMLElement>(".about-reveal");
 
       revealElements.forEach((element) => {
         gsap.fromTo(
